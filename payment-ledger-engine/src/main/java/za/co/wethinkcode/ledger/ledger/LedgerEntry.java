@@ -6,8 +6,7 @@ import java.time.Instant;
 import java.util.UUID;
 
 
-
-public class LedgerEntry{
+public class LedgerEntry {
     private final String entryId;
     private final String transactionId;
     private final String accountId;
@@ -33,33 +32,15 @@ public class LedgerEntry{
         this.createdAt = Instant.now();
     }
 
+    public String getEntryId()       { return entryId; }
+    public String getTransactionId() { return transactionId; }
+    public String getAccountId()     { return accountId; }
+    public long getAmountMinor()     { return amountMinor; }
+    public Direction getDirection()  { return direction; }
+    public Instant getCreatedAt()    { return createdAt; }
 
-
-
-    public String getEntryId() {
-        return entryId;
-    }
-    public String getTransactionId(){
-        return transactionId;
-    }
-    public String getAccountId(){
-        return accountId;
-    }
-    public long getAmountMinor(){
-        return amountMinor;
-    }
-
-    public Direction direction(){
-        return direction;
-    }
-
-    public Instant getCreateAt(){
-        return createdAt;
-    }
     @Override
-    public  String toString(){
-        return accountId + direction + amountMinor;
+    public String toString() {
+        return accountId + " " + direction + " " + amountMinor;
     }
-
-
 }

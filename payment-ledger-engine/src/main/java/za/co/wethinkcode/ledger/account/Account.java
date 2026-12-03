@@ -91,9 +91,8 @@ public abstract class Account{
 
     @Override
     public String toString() {
-        return accountId + ownerName + accountType() ;
+        return accountId + " (" + ownerName + ", " + accountType() + ")";            // was run together
     }
-
     public abstract Direction normalSide();
     public abstract long overdraftLimitMinor();
     public abstract AccountType accountType();

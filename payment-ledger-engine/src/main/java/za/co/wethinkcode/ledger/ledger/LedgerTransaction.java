@@ -2,7 +2,6 @@ package za.co.wethinkcode.ledger.ledger;
 
 import za.co.wethinkcode.ledger.common.Direction;
 
-import javax.naming.InsufficientResourcesException;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
