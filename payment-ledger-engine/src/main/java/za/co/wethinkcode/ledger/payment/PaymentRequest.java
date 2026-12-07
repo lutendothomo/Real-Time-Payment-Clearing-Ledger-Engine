@@ -16,10 +16,10 @@ public class PaymentRequest   {
         requireText(currency, "currency");
 
         if(amountMinor <= 0){
-            throw new IllegalArgumentException(" Payer and payee cannot be the same account");
+            throw new IllegalArgumentException("amount can not be zero or less");
         }
 
-       if (payeeAccountId.equals(payeeAccountId)){
+       if (payeeAccountId.equals(payerAccountId)){
            throw new IllegalArgumentException("Payer and payee cannot be the same account ");
        }
         this.idempotencyKey = idempotencyKey;

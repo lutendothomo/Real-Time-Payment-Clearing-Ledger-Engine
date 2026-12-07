@@ -10,7 +10,7 @@ public class Payment{
     private PaymentState state;
     private String failureReason;
     private String ledgerTransactionId;
-    private Instant createdAt;
+    private final  Instant createdAt;
     private  Instant updatedAt;
 
     public Payment(PaymentRequest request){
@@ -34,7 +34,7 @@ public class Payment{
     public String getFailureReason(){return failureReason;}
     public String getLedgerTransactionId(){return ledgerTransactionId;}
     public  Instant getCreatedAt(){return createdAt;}
-    public Instant getUpdateAt(){return updatedAt;}
+    public Instant getUpdatedAt(){return updatedAt;}
 
     public void transitionTo(PaymentState next) {
         if (!state.canTransitionTo(next)) {
@@ -46,8 +46,23 @@ public class Payment{
     }
 
     public void reject(String reasonCode){
+        transitionTo(PaymentState.REJECTED);
+        this.failureReason = reasonCode;
 
     }
+    public void fail(String reason){
+        transitionTo(PaymentState.FAILED);
+        this.failureReason = reason;
+    }
+    public void attachLedgerTransaction(String id){
+        this.ledgerTransactionId = id;
+    }
 
-
+    @Override
+    public String toString() {
+        return "Payment{" +
+                "paymentId='" + paymentId + '\'' +
+                ", state=" + state +
+                '}';
+    }
 }
