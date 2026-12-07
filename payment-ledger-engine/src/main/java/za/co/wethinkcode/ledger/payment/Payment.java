@@ -11,7 +11,7 @@ public class Payment{
     private String failureReason;
     private String ledgerTransactionId;
     private Instant createdAt;
-    private  Instant updateAt;
+    private  Instant updatedAt;
 
     public Payment(PaymentRequest request){
         if (request == null) {
@@ -23,7 +23,7 @@ public class Payment{
         this.failureReason = null;
         this.ledgerTransactionId = null;
         this.createdAt = Instant.now();
-        this.updateAt = this.createdAt;
+        this.updatedAt = this.createdAt;
 
     }
     public String getPaymentId(){
@@ -34,11 +34,20 @@ public class Payment{
     public String getFailureReason(){return failureReason;}
     public String getLedgerTransactionId(){return ledgerTransactionId;}
     public  Instant getCreatedAt(){return createdAt;}
-    public Instant getUpdateAt(){return updateAt;}
+    public Instant getUpdateAt(){return updatedAt;}
 
-    public void transitionTo(PaymentState next){
-        if(){
-            throw new IllegalStateException();
+    public void transitionTo(PaymentState next) {
+        if (!state.canTransitionTo(next)) {
+            throw new IllegalStateException(
+                    "Cannot move from " + state + " to " + next);
         }
+        this.state = next;
+        this.updatedAt = Instant.now();
     }
+
+    public void reject(String reasonCode){
+
+    }
+
+
 }
