@@ -26,11 +26,24 @@ public class VelocityRule implements PaymentRule {
 
     @Override
     public synchronized void check(PaymentRequest request, Ledger ledger) {
-        // 1. get this payer's list (create an empty one if the payer is new)
-        // 2. remove times older than (now minus window)
-        // 3. count what is left
-        // 4. record now
-        // 5. if the count from step 3 was maxPayments or more, throw
-        //    PaymentRejectedException("VELOCITY_EXCEEDED", ...)
+
+        List<Instant> times = attempts.computeIfAbsent(
+                request.getPayerAccountId(), k -> new ArrayList<>());
+
+
+        Instant now = Instant.now();
+        Instant cutoff = now.minus(window);
+        times.removeIf(time -> time.isBefore(cutoff));
+
+        int count = times.size();
+        times.add(now);
+
+        if (count >= maxPayments) {
+            throw new PaymentRejectedException(
+                    "VELOCITY_EXCEEDED",
+                    "Too many payment attempts"
+            );
+        }
+
     }
 }
